@@ -1,0 +1,9 @@
+# Temporary renderer dependencies and alignment caches
+.cache/
+
+# Owner-supplied source audio is already tracked in the repository
+/narrator.mp3
+
+# Intermediate render segments and inspection stills
+/episodes/why-rectangles/seg/
+/episodes/why-rectangles/stills/

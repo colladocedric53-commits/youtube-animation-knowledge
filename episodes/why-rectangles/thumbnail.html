@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Why Rectangles Won Cover</title>
+<style>
+@font-face{font-family:Poppins;src:url('web/fonts/Poppins-Bold.ttf')}@font-face{font-family:Poppins2;src:url('web/fonts/Poppins-Bold.ttf')}
+*{box-sizing:border-box}html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#101830}
+canvas{display:block;width:1080px;height:1920px}
+</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script src="web/lib.js"></script><script src="web/env.js"></script><script src="web/chars.js"></script>
+<script>
+const ctx=document.getElementById('c').getContext('2d');
+function rr(x,y,w,h,r){rrect(ctx,x,y,w,h,r)}
+function fs(fill,lw=8){fillStroke(ctx,fill,lw)}
+function star(x,y,r,col='#ffe14d'){star5(ctx,x,y,r,-.1,col)}
+// Background
+let g=ctx.createRadialGradient(550,780,60,550,820,1300);g.addColorStop(0,'#2b4380');g.addColorStop(.48,'#162346');g.addColorStop(1,'#080b17');ctx.fillStyle=g;ctx.fillRect(0,0,1080,1920);
+// ray burst behind hero
+ctx.save();ctx.translate(540,870);for(let i=0;i<20;i++){ctx.rotate(Math.PI*2/20);ctx.beginPath();ctx.moveTo(-35,0);ctx.lineTo(-700,-75);ctx.lineTo(-700,75);ctx.closePath();ctx.fillStyle=i%2?'rgba(242,181,42,.07)':'rgba(255,255,255,.035)';ctx.fill();}ctx.restore();
+// Room grid
+ctx.save();ctx.globalAlpha=.18;for(let x=-40;x<=1120;x+=120)line(ctx,x,0,x,1540,2,'#7295d2');for(let y=80;y<=1540;y+=120)line(ctx,0,y,1080,y,2,'#7295d2');ctx.restore();
+// floor
+ctx.fillStyle='#11182d';ctx.fillRect(0,1480,1080,440);ctx.fillStyle='#273557';ctx.fillRect(0,1480,1080,15);
+for(let x=-300;x<1400;x+=220)line(ctx,x,1480,x-170,1920,3,'#1c2742');
+// Rectangular frame on right
+ctx.save();ctx.translate(805,780);ctx.rotate(.08);
+rr(-225,-260,450,510,18);ctx.lineWidth=40;ctx.strokeStyle='#080b17';ctx.stroke();ctx.lineWidth=25;ctx.strokeStyle='#f2b52a';ctx.stroke();
+// hidden diagonal
+line(ctx,-225,-260,225,250,36,'#080b17');line(ctx,-225,-260,225,250,22,'#e0392f');
+// rigid triangle fill
+path(ctx,[[-225,250],[225,250],[-225,-260]]);ctx.fillStyle='rgba(224,57,47,.16)';ctx.fill();
+for(const [x,y] of [[-225,-260],[225,-260],[225,250],[-225,250]]){circle(ctx,x,y,27);fs('#fff2c9',10)}
+ctx.restore();
+// floating props
+ctx.save();ctx.translate(190,525);ctx.rotate(-.11);rr(-75,-135,150,270,24);fs('#76d7f2',13);rr(-58,-114,116,220,13);ctx.lineWidth=4;ctx.strokeStyle='#2a344b';ctx.stroke();circle(ctx,0,-98,7);ctx.fillStyle='#2a344b';ctx.fill();circle(ctx,0,113,10);ctx.fillStyle='#52617d';ctx.fill();ctx.restore();
+ctx.save();ctx.translate(910,270);ctx.rotate(.08);rr(-130,-85,260,170,12);fs('#76d7f2',12);rr(-112,-65,90,55,6);ctx.fillStyle='rgba(255,255,255,.45)';ctx.fill();rr(-10,-65,105,110,6);ctx.fillStyle='rgba(255,255,255,.3)';ctx.fill();line(ctx,0,85,0,130,12,'#101830');line(ctx,-75,135,75,135,14,'#101830');ctx.restore();
+// mug callback
+ctx.save();ctx.translate(205,1450);ctx.scale(1.15,1.15);ctx.beginPath();ctx.arc(62,-58,42,-Math.PI/2,Math.PI/2);ctx.lineWidth=18;ctx.strokeStyle='#e0392f';ctx.stroke();rr(-62,-120,124,120,22);fs('#e0392f',9);ellipse(ctx,0,-120,62,16);fs('#6f292d',6);for(let i=0;i<3;i++){ctx.beginPath();ctx.moveTo(-25+i*25,-150);ctx.bezierCurveTo(-45+i*25,-185,5+i*25,-205,-15+i*25,-235);ctx.lineWidth=6;ctx.strokeStyle='rgba(255,255,255,.5)';ctx.stroke();}ctx.restore();
+// Hero larger and more foreground
+drawStick(ctx,{x:510,y:1510,s:600,cols:['#2f63c9','#2f63c9'],torsoHeight:.31,hat:'cap',hatCol:'#e0392f',dotCol:'#ffffff',belt:false,
+  face:{eyes:'wide',look:[.35,-.15],mouth:'teeth',browUp:1.2,browAng:-.18},
+  arms:{L:{ik:[-.43,-.52],bend:1},R:{ik:[.58,-.78],bend:-1}},legs:{L:[.16,-.06],R:[.16,-.06]},lean:-.04,headTilt:-.06});
+// impact accents
+star(810,1110,90);star(250,1110,62);star(875,1215,38);burst(ctx,790,1100,72,10,'#ffe14d',11,.48);
+// title backing for readability
+g=ctx.createLinearGradient(0,0,0,440);g.addColorStop(0,'rgba(8,11,23,.15)');g.addColorStop(.6,'rgba(8,11,23,.86)');g.addColorStop(1,'rgba(8,11,23,0)');ctx.fillStyle=g;ctx.fillRect(0,0,1080,500);
+// 3-word curiosity hook
+ctx.save();ctx.shadowColor='rgba(0,0,0,.7)';ctx.shadowBlur=24;ctx.shadowOffsetY=10;
+text(ctx,'WHY RECTANGLES WON',540,145,66,'#ffffff','#080b17',14,'Poppins2',800);
+ctx.restore();
+// bottom tiny payoff accent, not a subtitle
+ctx.save();ctx.globalAlpha=.95;rr(295,1700,490,90,26);ctx.fillStyle='#e0392f';ctx.fill();ctx.lineWidth=8;ctx.strokeStyle='#080b17';ctx.stroke();text(ctx,'HIDDEN TRIANGLES',540,1745,34,'#fff','#080b17',5,'Poppins',700);ctx.restore();
+window.renderThumb=()=>document.getElementById('c').toDataURL('image/png');
+</script></body></html>
